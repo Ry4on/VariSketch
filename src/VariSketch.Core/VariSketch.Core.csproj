@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup><Configuration Condition="'$(Configuration)'==''">Release</Configuration><ProjectGuid>{E04ED6B6-7267-43F7-B868-0D89F708B271}</ProjectGuid><OutputType>Library</OutputType><AssemblyName>VariSketch.Core</AssemblyName><RootNamespace>VariSketch.Core</RootNamespace><TargetFrameworkVersion>v4.8</TargetFrameworkVersion><OutputPath>..\..\bin\</OutputPath><Optimize>true</Optimize></PropertyGroup>
+  <ItemGroup><Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Runtime.Serialization"/><Reference Include="System.Xml"/></ItemGroup>
+  <ItemGroup><Compile Include="Model.cs"/><Compile Include="Equations.cs"/><Compile Include="Solver.cs"/><Compile Include="Document.cs"/></ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup><Configuration Condition="'$(Configuration)'==''">Release</Configuration><ProjectGuid>{DFCC577E-F7E8-4E0B-B72B-609228BB20EC}</ProjectGuid><OutputType>WinExe</OutputType><AssemblyName>VariSketch</AssemblyName><RootNamespace>VariSketch.App</RootNamespace><TargetFrameworkVersion>v4.8</TargetFrameworkVersion><OutputPath>..\..\bin\</OutputPath><Optimize>true</Optimize><ApplicationManifest>app.manifest</ApplicationManifest><AppConfig>App.config</AppConfig></PropertyGroup>
+  <ItemGroup><Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Xaml"/><Reference Include="WindowsBase"/><Reference Include="PresentationCore"/><Reference Include="PresentationFramework"/></ItemGroup>
+  <ItemGroup><ProjectReference Include="..\VariSketch.Core\VariSketch.Core.csproj"><Project>{E04ED6B6-7267-43F7-B868-0D89F708B271}</Project><Name>VariSketch.Core</Name></ProjectReference></ItemGroup>
+  <ItemGroup><Compile Include="Program.cs"/><Compile Include="MainWindow.cs"/><Compile Include="SketchCanvas.cs"/><None Include="App.config"/></ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup><Configuration Condition="'$(Configuration)'==''">Release</Configuration><ProjectGuid>{C6191A52-2BBD-40AF-87DE-A12B32401C82}</ProjectGuid><OutputType>Exe</OutputType><AssemblyName>VariSketch.Tests</AssemblyName><TargetFrameworkVersion>v4.8</TargetFrameworkVersion><OutputPath>..\bin\</OutputPath><Optimize>true</Optimize></PropertyGroup>
+  <ItemGroup><Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Runtime.Serialization"/></ItemGroup>
+  <ItemGroup><ProjectReference Include="..\src\VariSketch.Core\VariSketch.Core.csproj"><Project>{E04ED6B6-7267-43F7-B868-0D89F708B271}</Project><Name>VariSketch.Core</Name></ProjectReference><Compile Include="Program.cs"/></ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>
