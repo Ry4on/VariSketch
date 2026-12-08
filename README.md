@@ -75,7 +75,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Test
 
 Вручную через интерфейс проверены создание точки и отрезка, повторное использование существующей точки, горизонтальность, снятие связи, перетаскивание, отмена и изменение ширины 120 → 150 мм. При последней проверке размер был согласован за 4 итерации с невязкой около 7,6·10^-11.
 
-GitHub Actions настроен в `.github/workflows/build.yml`; в текущем сеансе облачный workflow не запускался. Репозиторий локальный; удалённый origin не настроен.
+GitHub Actions настроен в `.github/workflows/build.yml`: сборка и 35 проверок выполняются при push и pull request. Статус доступен во вкладке [Actions](https://github.com/Ry4on/VariSketch/actions).
+
+Приватный репозиторий: [Ry4on/VariSketch](https://github.com/Ry4on/VariSketch). Ветка `main` связана с `origin/main`. Готовая Windows-сборка доступна в [Releases](https://github.com/Ry4on/VariSketch/releases).
 
 ## Структура
 
