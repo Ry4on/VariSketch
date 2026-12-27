@@ -22,6 +22,7 @@ final class MainController: NSObject, NSWindowDelegate, NSTableViewDataSource, N
     let window: NSWindow
     let root = WorkspaceView(), header = FlippedView(), rail = FlippedView(), inspector = FlippedView()
     let inspectorScroll = NSScrollView(), tabs = NSTabView()
+    let tabSelector = NSSegmentedControl(labels: ["Связи", "Добавить", "Объект"], trackingMode: .selectOne, target: nil, action: nil)
     let canvas: SketchCanvas
     let status = NSTextField(labelWithString: ""), position = NSTextField(labelWithString: "")
     let solveTitle = NSTextField(labelWithString: ""), solveDetail = NSTextField(wrappingLabelWithString: ""), stats = NSTextField(labelWithString: "")
@@ -69,7 +70,9 @@ final class MainController: NSObject, NSWindowDelegate, NSTableViewDataSource, N
         undoButton = ActionButton("↶ Отменить") { [weak self] in self?.undo() }; place(undoButton, in: header, 207, 16, 105, 30)
         redoButton = ActionButton("↷ Повторить") { [weak self] in self?.redo() }; place(redoButton, in: header, 317, 16, 105, 30)
         place(ActionButton("Удалить") { [weak self] in self?.canvas.deleteSelection() }, in: header, 427, 16, 87, 30)
-        let snap = NSButton(checkboxWithTitle: "Сетка 10 мм", target: self, action: #selector(toggleSnap(_:))); snap.state = .on; snap.contentTintColor = .white; place(snap, in: header, 529, 20, 118, 22)
+        let snap = NSButton(checkboxWithTitle: "Сетка 10 мм", target: self, action: #selector(toggleSnap(_:))); snap.state = .on
+        snap.attributedTitle = NSAttributedString(string: "Сетка 10 мм", attributes: [.foregroundColor: NSColor.white, .font: NSFont.systemFont(ofSize: 12)])
+        place(snap, in: header, 529, 20, 118, 22)
         let fit = ActionButton("Вписать F") { [weak self] in self?.canvas.fit() }; fit.identifier = NSUserInterfaceItemIdentifier("fit"); header.addSubview(fit)
         let save = ActionButton("Сохранить ⌘S") { [weak self] in _ = self?.save() }; save.identifier = NSUserInterfaceItemIdentifier("save"); header.addSubview(save)
     }
@@ -99,7 +102,10 @@ final class MainController: NSObject, NSWindowDelegate, NSTableViewDataSource, N
         solveTitle.font = .systemFont(ofSize: 13, weight: .semibold); solveTitle.textColor = color(0x00856D); place(solveTitle, in: card, 12, 12, 275, 22)
         solveDetail.font = .systemFont(ofSize: 11); solveDetail.textColor = color(0x628277); place(solveDetail, in: card, 12, 36, 270, 42)
         stats.font = .systemFont(ofSize: 11); stats.textColor = .secondaryLabelColor; place(stats, in: inspector, 18, 186, 295, 20)
-        place(tabs, in: inspector, 12, 220, 306, 572)
+        tabs.tabViewType = .noTabsNoBorder
+        tabSelector.target = self; tabSelector.action = #selector(selectTab(_:)); tabSelector.selectedSegment = 0; tabSelector.segmentStyle = .rounded
+        place(tabSelector, in: inspector, 20, 219, 289, 31)
+        place(tabs, in: inspector, 16, 258, 296, 544)
         let list = FlippedView(), add = FlippedView(), object = FlippedView()
         for (title, view) in [("Связи", list), ("Добавить", add), ("Объект", object)] {
             let item = NSTabViewItem(identifier: title); item.label = title; item.view = view; tabs.addTabViewItem(item)
@@ -137,11 +143,12 @@ final class MainController: NSObject, NSWindowDelegate, NSTableViewDataSource, N
         header.frame = NSRect(x: 0, y: 0, width: w, height: headerH); rail.frame = NSRect(x: 0, y: headerH, width: railW, height: bodyH)
         canvas.frame = NSRect(x: railW, y: headerH, width: w - railW - rightW, height: bodyH)
         inspectorScroll.frame = NSRect(x: w - rightW, y: headerH, width: rightW, height: bodyH)
-        inspector.frame = NSRect(x: 0, y: 0, width: rightW - 2, height: max(bodyH, 806))
+        inspector.frame = NSRect(x: 0, y: 0, width: rightW - 2, height: max(bodyH, 820))
         status.frame = NSRect(x: 16, y: h - 23, width: max(100, w - 310), height: 20); position.frame = NSRect(x: w - 290, y: h - 23, width: 275, height: 20)
         header.subviews.first { $0.identifier?.rawValue == "fit" }?.frame = NSRect(x: w - 267, y: 16, width: 106, height: 30)
         header.subviews.first { $0.identifier?.rawValue == "save" }?.frame = NSRect(x: w - 151, y: 16, width: 134, height: 30)
-        rail.subviews.first { $0.identifier?.rawValue == "foot" }?.frame = NSRect(x: 17, y: max(617, bodyH - 74), width: 150, height: 61)
+        let footer = rail.subviews.first { $0.identifier?.rawValue == "foot" }
+        footer?.isHidden = bodyH < 700; footer?.frame = NSRect(x: 17, y: bodyH - 74, width: 150, height: 61)
         canvas.needsDisplay = true
     }
     func refresh() {
@@ -212,6 +219,7 @@ final class MainController: NSObject, NSWindowDelegate, NSTableViewDataSource, N
     func notify(_ text: String, error: Bool = false) { status.stringValue = text; status.textColor = error ? color(0xB85345) : .secondaryLabelColor; status.toolTip = text }
     func setTool(_ tool: DrawTool) { canvas.tool = tool; refresh(); window.makeFirstResponder(canvas) }
     @objc private func toggleSnap(_ sender: NSButton) { canvas.snap = sender.state == .on }
+    @objc func selectTab(_ sender: NSSegmentedControl) { tabs.selectTabViewItem(at: max(0, sender.selectedSegment)) }
     @objc private func kindChanged() { populateReferences(); if kind.indexOfSelectedItem == ConstraintKind.angle.rawValue { valueField.stringValue = "45" } }
     func addConstraint() {
         let k = ConstraintKind(rawValue: kind.indexOfSelectedItem)!
@@ -356,11 +364,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             c.dimensionField.stringValue = "150"; c.updateDimension()
             guard abs(c.document.sketch.point(2).x - 150) < 1e-5 else { throw SketchError.invalid("Dimension UI failed") }
             c.undo(); c.dirty = false; c.canvas.clearSelection(); c.activeConstraint = 0; c.refresh(); c.canvas.fit()
-            c.root.layoutSubtreeIfNeeded(); c.root.display()
-            guard let bitmap = c.root.bitmapImageRepForCachingDisplay(in: c.root.bounds) else { throw SketchError.invalid("No bitmap") }
-            c.root.cacheDisplay(in: c.root.bounds, to: bitmap)
-            guard let png = bitmap.representation(using: .png, properties: [:]) else { throw SketchError.invalid("PNG failed") }
-            try png.write(to: dir.appendingPathComponent("macOS-preview.png"))
+            func snapshot(_ name: String) throws {
+                c.root.layoutSubtreeIfNeeded(); c.root.display()
+                guard let bitmap = c.root.bitmapImageRepForCachingDisplay(in: c.root.bounds) else { throw SketchError.invalid("No bitmap") }
+                c.root.cacheDisplay(in: c.root.bounds, to: bitmap)
+                guard let png = bitmap.representation(using: .png, properties: [:]) else { throw SketchError.invalid("PNG failed") }
+                try png.write(to: dir.appendingPathComponent(name))
+            }
+            c.notify("Готово. P5 перемещается вдоль верхней стороны. Размеры изменяются во вкладке «Связи».")
+            try snapshot("macOS-preview.png")
+            c.tabSelector.selectedSegment = 1; c.selectTab(c.tabSelector); try snapshot("macOS-add-constraint.png")
+            c.canvas.selectedPoints = [5]; c.refresh(); c.tabSelector.selectedSegment = 2; c.selectTab(c.tabSelector); try snapshot("macOS-point-properties.png")
+            c.tabSelector.selectedSegment = 0; c.selectTab(c.tabSelector)
             try c.document.sketch.save(dir.appendingPathComponent("roundtrip.vsketch"))
             try "PASS native AppKit window, mouse point/segment creation, endpoint reuse, horizontal constraint, removal, constrained drag, undo, table selection, dimension editing, JSON and canvas rendering\n".write(to: dir.appendingPathComponent("ui-smoke.txt"), atomically: true, encoding: .utf8)
             print("PASS native macOS UI smoke test"); fflush(stdout); exit(0)
