@@ -1,6 +1,6 @@
 # Project guidance
 
-- This is a native Windows WPF application in C# targeting .NET Framework 4.8. Keep the offline, dependency-free build working.
+- The repository contains native Windows WPF / C# (.NET Framework 4.8) and macOS AppKit / Swift applications. Keep the offline Windows build working; follow macos/AGENTS.md for the Mac port.
 - Use `./build.ps1 -Test` after changes to the solver, model, persistence or editing transactions. Close any running app before compiling.
 - Keep all nine constraints. Every production Jacobian entry must be an explicit analytical derivative. Numerical differences belong only in the independent test oracle.
 - Preserve transactional editing: an unsuccessful solve must not alter geometry, constraints, or undo history.

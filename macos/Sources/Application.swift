@@ -112,16 +112,16 @@ final class MainController: NSObject, NSWindowDelegate, NSTableViewDataSource, N
         }
         place(label("ОГРАНИЧЕНИЯ", size: 10, tint: .secondaryLabelColor), in: list, 8, 15, 260, 20)
         let column = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("constraint")); column.width = 274
-        constraintsTable.addTableColumn(column); constraintsTable.headerView = nil; constraintsTable.rowHeight = 32
+        constraintsTable.addTableColumn(column); constraintsTable.headerView = nil; constraintsTable.rowHeight = 26
         constraintsTable.delegate = self; constraintsTable.dataSource = self; constraintsTable.allowsMultipleSelection = false; constraintsTable.selectionHighlightStyle = .regular
         let scroll = NSScrollView(); scroll.documentView = constraintsTable; scroll.hasVerticalScroller = true; scroll.borderType = .bezelBorder
-        place(scroll, in: list, 7, 42, 274, 290)
-        place(label("Значение выбранного расстояния / угла", size: 10, tint: .secondaryLabelColor), in: list, 8, 347, 273, 22)
-        place(dimensionField, in: list, 8, 374, 272, 27); dimensionField.isEnabled = false
-        place(ActionButton("Изменить размер") { [weak self] in self?.updateDimension() }, in: list, 6, 413, 177, 32)
-        place(ActionButton("Снять") { [weak self] in self?.removeConstraint() }, in: list, 187, 413, 95, 32)
+        place(scroll, in: list, 7, 42, 274, 190)
+        place(label("Значение выбранного расстояния / угла", size: 10, tint: .secondaryLabelColor), in: list, 8, 247, 273, 22)
+        place(dimensionField, in: list, 8, 274, 272, 27); dimensionField.isEnabled = false
+        place(ActionButton("Изменить размер") { [weak self] in self?.updateDimension() }, in: list, 6, 313, 177, 32)
+        place(ActionButton("Снять") { [weak self] in self?.removeConstraint() }, in: list, 187, 313, 95, 32)
         let note = NSTextField(wrappingLabelWithString: "Выберите связь в списке. Расстояние и угол можно изменить в поле ниже списка.")
-        note.font = .systemFont(ofSize: 11); note.textColor = .secondaryLabelColor; place(note, in: list, 9, 461, 270, 50)
+        note.font = .systemFont(ofSize: 11); note.textColor = .secondaryLabelColor; place(note, in: list, 9, 361, 270, 50)
 
         place(label("ДОБАВИТЬ ОГРАНИЧЕНИЕ", size: 10, tint: .secondaryLabelColor), in: add, 8, 17, 272, 20)
         kind.addItems(withTitles: ConstraintKind.allCases.map(\.title)); kind.target = self; kind.action = #selector(kindChanged); place(kind, in: add, 6, 45, 277, 30)
@@ -204,7 +204,7 @@ final class MainController: NSObject, NSWindowDelegate, NSTableViewDataSource, N
     func numberOfRows(in tableView: NSTableView) -> Int { document.sketch.constraints.count }
     func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
         let cell = NSTableCellView(); let text = NSTextField(labelWithString: document.sketch.constraints[row].title)
-        text.font = .systemFont(ofSize: 11); text.lineBreakMode = .byTruncatingTail; text.toolTip = text.stringValue; text.frame = NSRect(x: 6, y: 7, width: 260, height: 22)
+        text.font = .systemFont(ofSize: 11); text.lineBreakMode = .byTruncatingTail; text.toolTip = text.stringValue; text.frame = NSRect(x: 6, y: 3, width: 260, height: 22)
         text.autoresizingMask = [.width]; cell.textField = text; cell.addSubview(text); return cell
     }
     func tableViewSelectionDidChange(_ notification: Notification) {
