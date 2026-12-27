@@ -1,10 +1,14 @@
 # VariSketch
 
-Нативный редактор параметрических эскизов для Windows. C# / WPF / .NET Framework 4.8, без сторонних библиотек и сетевых сервисов.
+Нативный редактор параметрических эскизов: Windows на C# / WPF / .NET Framework 4.8 и отдельное macOS-приложение на Swift / AppKit. Для запуска сторонние библиотеки и сетевые сервисы не требуются.
 
 ![Интерфейс VariSketch](docs/screenshot.png)
 
 ## Запуск
+
+**MacBook:** отдельный `VariSketch-macOS-Universal.zip` содержит готовый `VariSketch.app` для Intel и Apple Silicon, macOS 12+. Подробности, управление и сборка - в [macos/README.md](macos/README.md). Mac-версия использует те же девять ограничений и совместимый формат эскиза.
+
+**Windows:**
 
 Откройте **`bin/VariSketch.exe`**. Держите рядом `VariSketch.Core.dll` и `VariSketch.exe.config`. Установка приложения не требуется; необходима Windows с .NET Framework 4.8. Проверено в Windows 11 с .NET Framework 4.8.
 
@@ -77,13 +81,14 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Test
 
 GitHub Actions настроен в `.github/workflows/build.yml`: сборка и 35 проверок выполняются при push и pull request. Статус доступен во вкладке [Actions](https://github.com/Ry4on/VariSketch/actions).
 
-Приватный репозиторий: [Ry4on/VariSketch](https://github.com/Ry4on/VariSketch). Ветка `main` связана с `origin/main`. Готовая Windows-сборка доступна в [Releases](https://github.com/Ry4on/VariSketch/releases).
+Публичный репозиторий: [Ry4on/VariSketch](https://github.com/Ry4on/VariSketch). Ветка `main` связана с `origin/main`. Готовые сборки доступны в [Releases](https://github.com/Ry4on/VariSketch/releases).
 
 ## Структура
 
 ```text
 src/VariSketch.Core/   Модель, аналитические уравнения, решатель, транзакции
 src/VariSketch.App/    Нативное WPF-окно и рисование холста
+macos/                Нативная Universal-версия для macOS на Swift / AppKit
 tests/                Независимые проверки математики и модели
 examples/             Два готовых эскиза
 docs/MATH.md          Уравнения и аналитические производные всех связей

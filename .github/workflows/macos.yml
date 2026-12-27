@@ -1,0 +1,30 @@
+name: macOS native app and universal ZIP
+on:
+  push:
+    branches: [main, macos-native]
+    paths: ['macos/**', 'examples/**', '.github/workflows/macos.yml']
+  pull_request:
+    paths: ['macos/**', 'examples/**', '.github/workflows/macos.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    name: Build and verify on ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build both architectures, run solver and native UI checks
+        run: bash macos/build.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VariSketch-${{ matrix.runner }}
+          path: |
+            macos/build/VariSketch-macOS-Universal.zip
+            macos/build/verification/
