@@ -18,14 +18,15 @@ final class WorkspaceView: NSView {
 }
 
 final class MainController: NSObject, NSWindowDelegate, NSTableViewDataSource, NSTableViewDelegate {
-    let document = SketchDocument()
+    let document: SketchDocument
     let window: NSWindow
     let root = WorkspaceView(), header = FlippedView(), rail = FlippedView(), inspector = FlippedView()
     let inspectorScroll = NSScrollView(), tabs = NSTabView()
     let canvas: SketchCanvas
     let status = NSTextField(labelWithString: ""), position = NSTextField(labelWithString: "")
     let solveTitle = NSTextField(labelWithString: ""), solveDetail = NSTextField(wrappingLabelWithString: ""), stats = NSTextField(labelWithString: "")
-    let constraintsTable = NSTableView(), kind = NSPopUpButton(), first = NSPopUpButton(), second = NSPopUpButton()
+    let constraintsTable = NSTableView()
+    let kind = NSPopUpButton(frame: .zero, pullsDown: false), first = NSPopUpButton(frame: .zero, pullsDown: false), second = NSPopUpButton(frame: .zero, pullsDown: false)
     let firstLabel = NSTextField(labelWithString: ""), secondLabel = NSTextField(labelWithString: ""), valueLabel = NSTextField(labelWithString: "")
     let valueField = NSTextField(string: "50"), dimensionField = NSTextField(string: "—")
     let objectTitle = NSTextField(wrappingLabelWithString: ""), xField = NSTextField(string: ""), yField = NSTextField(string: "")
@@ -33,7 +34,7 @@ final class MainController: NSObject, NSWindowDelegate, NSTableViewDataSource, N
     var fileURL: URL?, dirty = false, refreshing = false, activeConstraint = 0
 
     override init() {
-        canvas = SketchCanvas(document)
+        let coreDocument = SketchDocument(); document = coreDocument; canvas = SketchCanvas(coreDocument)
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1400, height: 900), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
         super.init()
         window.delegate = self; window.minSize = NSSize(width: 1100, height: 730); window.title = "VariSketch"

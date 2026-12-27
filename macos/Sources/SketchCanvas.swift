@@ -26,7 +26,7 @@ final class SketchCanvas: NSView {
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
     override func updateTrackingAreas() {
         super.updateTrackingAreas(); if let tracking = tracking { removeTrackingArea(tracking) }
-        tracking = NSTrackingArea(rect: bounds, options: [.activeInKeyWindow, .mouseMoved, .inVisibleRect], owner: self)
+        tracking = NSTrackingArea(rect: bounds, options: [.activeInKeyWindow, .mouseMoved, .inVisibleRect], owner: self, userInfo: nil)
         addTrackingArea(tracking!)
     }
     func screen(_ x: Double, _ y: Double) -> NSPoint { NSPoint(x: origin.x + x * scale, y: origin.y - y * scale) }

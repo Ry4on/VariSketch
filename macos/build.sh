@@ -25,7 +25,7 @@ xcrun swift "$ROOT/macos/Tools/MakeIcon.swift" "$OUT/VariSketch.iconset"
 iconutil -c icns "$OUT/VariSketch.iconset" -o "$APP/Contents/Resources/AppIcon.icns"
 codesign --force --deep --sign - --timestamp=none "$APP"
 codesign --verify --deep --strict --verbose=2 "$APP"
-xcrun lipo -verify_arch arm64 x86_64 "$APP/Contents/MacOS/VariSketch"
+xcrun lipo "$APP/Contents/MacOS/VariSketch" -verify_arch arm64 x86_64
 file "$APP/Contents/MacOS/VariSketch" | tee "$OUT/verification/architectures.txt"
 plutil -lint "$APP/Contents/Info.plist"
 
